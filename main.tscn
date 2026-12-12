@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bbfcu83o5ddee"]
+
+[ext_resource type="Script" uid="uid://dqrwbkbkmhnfl" path="res://main.gd" id="1_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://oqmu8gqjnxfc" path="res://Assets/Home/home_background.png" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://wk3u4gi5rn3i" path="res://enemy.tscn" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://cjwwbnh1ny00k" path="res://knife.tscn" id="3_h2yge"]
+
+[node name="Node2D" type="Node2D" unique_id=512611208]
+script = ExtResource("1_1bvp3")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1686404399]
+offset_right = 738.0
+offset_bottom = 1286.0
+texture = ExtResource("1_ig7tw")
+
+[node name="enemy" parent="." unique_id=2127802538 instance=ExtResource("2_0xm2m")]
+position = Vector2(340, 271)
+
+[node name="knife" parent="." unique_id=1334737586 instance=ExtResource("3_h2yge")]
+z_index = 50
+position = Vector2(332, 794)
