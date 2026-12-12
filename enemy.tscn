@@ -7,6 +7,7 @@
 radius = 203.85535
 
 [node name="enemy" type="Node2D" unique_id=80167799]
+z_index = 50
 script = ExtResource("1_4gyqm")
 rotation_speed = 18
 

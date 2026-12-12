@@ -1,5 +1,5 @@
 extends Node2D
-@export var rotation_speed = 20
+@export var rotation_speed = 5
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
