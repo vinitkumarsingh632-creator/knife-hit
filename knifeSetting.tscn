@@ -2,12 +2,19 @@
 
 [ext_resource type="Script" uid="uid://oosh52n460wl" path="res://knife_setting.gd" id="1_o0rby"]
 [ext_resource type="Texture2D" uid="uid://bk6e852r7vmtr" path="res://Assets/Setting/setting_back.png" id="1_sw26k"]
-[ext_resource type="Texture2D" uid="uid://x0us4y1pqdd5" path="res://Assets/Select/select_button_video_001.png" id="3_i5nb7"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a42w7"]
 bg_color = Color(0.7020417, 0.593944, 0.08838574, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2uk1f"]
+bg_color = Color(3.080368e-06, 0.6527776, 0.8803993, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
 [node name="Knife" type="Control" unique_id=682803899]
+z_index = 300
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -59,16 +66,45 @@ text = "Knife"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="select" type="TextureButton" parent="ColorRect" unique_id=608478494]
+[node name="select" type="Button" parent="ColorRect" unique_id=294015597]
 layout_mode = 0
 offset_left = 223.0
 offset_top = 740.0
 offset_right = 453.0
 offset_bottom = 850.0
 mouse_default_cursor_shape = 2
-texture_normal = ExtResource("3_i5nb7")
-stretch_mode = 0
+theme_override_colors/font_color = Color(0.81486535, 0.6110602, 0.44198012, 1)
+theme_override_font_sizes/font_size = 40
+text = "Select"
+
+[node name="back" type="Button" parent="ColorRect" unique_id=1619815903]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 22.0
+offset_right = 102.0
+offset_bottom = 73.0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 25
+text = "Back"
+
+[node name="timer" type="Timer" parent="ColorRect" unique_id=1280774156]
+one_shot = true
+
+[node name="Label2" type="Label" parent="ColorRect" unique_id=1388351523]
+visible = false
+layout_mode = 0
+offset_left = 199.0
+offset_top = 204.0
+offset_right = 453.0
+offset_bottom = 261.0
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_2uk1f")
+text = "Knife Selected"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="pressed" from="ColorRect/knifeSelector/left" to="." method="_on_left_pressed"]
 [connection signal="pressed" from="ColorRect/knifeSelector/right" to="." method="_on_right_pressed"]
 [connection signal="pressed" from="ColorRect/select" to="." method="_on_select_pressed"]
+[connection signal="pressed" from="ColorRect/back" to="." method="_on_back_pressed"]
+[connection signal="timeout" from="ColorRect/timer" to="." method="_on_timer_timeout"]

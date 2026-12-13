@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://ckc1wimimr0fb"]
 
+[ext_resource type="Script" uid="uid://8vo2be6er8hy" path="res://setting.gd" id="1_110nh"]
 [ext_resource type="PackedScene" uid="uid://booohxw63pv44" path="res://knifeSetting.tscn" id="1_a42w7"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_04fkm"]
@@ -12,6 +13,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_110nh")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=425608881]
 layout_mode = 0
@@ -71,7 +73,20 @@ text = "Made by Abhay Singh for Phantom"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="back" type="Button" parent="ColorRect" unique_id=600640098]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 25.0
+offset_right = 85.0
+offset_bottom = 72.0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
+text = "Back"
+
 [node name="Knife" parent="." unique_id=682803899 instance=ExtResource("1_a42w7")]
 visible = false
-z_index = 200
 layout_mode = 1
+
+[connection signal="pressed" from="ColorRect/menu/knife" to="." method="_on_knife_pressed"]
+[connection signal="pressed" from="ColorRect/back" to="." method="_on_back_pressed"]

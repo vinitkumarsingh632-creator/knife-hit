@@ -11,7 +11,7 @@ var settingStatus = false
 var knifeAvailable = []
 var falling = false
 var fallingSpeed = 600
-var velocity = 10
+var velocity = 5
 var settingFlag = true
 var gravity = 2
 var state = false
@@ -63,12 +63,13 @@ func _stick_knife(hit_knife: Node2D):
 	
 	hit_knife.rotation = dir.angle() - PI / 2 
 	hit_knife.z_index = -1
-	velocity = 10
+	velocity = 5
 	if knifeAvailable.size() > 0:
 		_create_knife()
 func _create_knife():
+	velocity = 5
 	currentKnife = knife.instantiate()
-	
+	currentKnife.get_node("Node2D").texture = knifeTexture
 	add_child(currentKnife)
 	currentKnife.global_position = marker.global_position
 	currentKnife.get_node("Node2D/Area2D").area_entered.connect(collide)
@@ -100,4 +101,4 @@ func _process(delta: float) -> void:
 
 
 func _on_texture_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://knifeSetting.tscn")
+	$Control.visible = true

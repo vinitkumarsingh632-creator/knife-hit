@@ -53,6 +53,18 @@ func _on_right_pressed() -> void:
 		left.modulate.a = 0
 	
 
+	
 
 func _on_select_pressed() -> void:
-	$"../../../".knifeTexture = knifes[currentKnife - 1] 
+	$"ColorRect/Label2".visible = true
+	$ColorRect/timer.wait_time = 1
+	$ColorRect/timer.start()
+	$"../../".knifeTexture = knifes[currentKnife - 1]
+
+
+func _on_back_pressed() -> void:
+	visible = false
+
+
+func _on_timer_timeout() -> void:
+	$"ColorRect/Label2".visible = false
