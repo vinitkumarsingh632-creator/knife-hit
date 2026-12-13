@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://ckc1wimimr0fb"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_04fkm"]
+bg_color = Color(0.7656781, 0.5604373, 0.10123695, 1)
+
+[node name="Control" type="Control" unique_id=441657236]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=425608881]
+layout_mode = 0
+offset_right = 713.0
+offset_bottom = 1013.0
+color = Color(1, 0.19999999, 0.19999999, 0.47843137)
+
+[node name="Label" type="Label" parent="ColorRect" unique_id=1722279290]
+layout_mode = 0
+offset_right = 705.0
+offset_bottom = 95.0
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_04fkm")
+text = "Setting"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="menu" type="VBoxContainer" parent="ColorRect" unique_id=1760987319]
+custom_minimum_size = Vector2(300, 300)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -111.5
+offset_top = -247.5
+offset_right = 95.5
+offset_bottom = 159.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 30
+
+[node name="knife" type="Button" parent="ColorRect/menu" unique_id=1654862330]
+custom_minimum_size = Vector2(300, 100)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 30
+text = "Knife"
+
+[node name="level" type="Button" parent="ColorRect/menu" unique_id=160099088]
+custom_minimum_size = Vector2(300, 100)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 30
+text = "Level"
+
+[node name="Label2" type="Label" parent="ColorRect" unique_id=108810870]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 884.0
+offset_right = 704.0
+offset_bottom = 997.0
+theme_override_colors/font_color = Color(0.99999994, 0.9638024, 0.31874752, 1)
+theme_override_font_sizes/font_size = 25
+text = "Made by Abhay Singh for Phantom"
+horizontal_alignment = 1
+vertical_alignment = 1
