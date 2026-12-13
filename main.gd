@@ -29,7 +29,9 @@ func _fill_knife(num):
 		textureRect.texture = avlKnife
 		$knifeSlot.add_child(textureRect)
 		knifeAvailable.append(textureRect)
+		print('fill knife')
 func collide(area: Area2D):
+	print(state)
 	
 
 	if not state:
@@ -37,14 +39,15 @@ func collide(area: Area2D):
 	
 	state = false
 	if(successKnife.size() == 0):
-		successKnife.append(currentKnife.get_node("Node2D/Area2D"))
+		successKnife.append(currentKnife) 
+		print('first knife hit')
 	elif(successKnife.size() != 0):
 		for i in successKnife:
-			if(i == area):
+			if(i.get_node("Node2D/Area2D") == area):
 				knife_fall.call_deferred()
 				
 				return
-	successKnife.append(currentKnife.get_node('Node2D/Area2D'))
+	successKnife.append(currentKnife)
 	$knife_hit.play()
 	
 	
@@ -73,8 +76,10 @@ func _create_knife():
 	add_child(currentKnife)
 	currentKnife.global_position = marker.global_position
 	currentKnife.get_node("Node2D/Area2D").area_entered.connect(collide)
+	print("create knife runn")
 
 func _off_screen ():
+	print('falling')
 	if(currentKnife.position.y > 1030):
 		falling = false
 		currentKnife.queue_free()
@@ -102,3 +107,23 @@ func _process(delta: float) -> void:
 
 func _on_texture_button_pressed() -> void:
 	$Control.visible = true
+
+
+func _on_restart_pressed() -> void:
+	
+	for i in successKnife:
+		i.queue_free()
+	successKnife.clear()
+	for i in knifeAvailable:
+		i.queue_free()
+	for i in $knifeSlot.get_children():
+		i.queue_free()
+	knifeAvailable.clear()
+	velocity = 5
+	falling = false
+	currentKnife.queue_free()
+	currentKnife = null
+	get_tree().reload_current_scene()
+	
+	
+	
