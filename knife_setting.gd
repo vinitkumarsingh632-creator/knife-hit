@@ -10,8 +10,9 @@ func _ready() -> void:
 	left.modulate.a = 0
 	knifeNode = TextureRect.new()
 	knifeNode.texture = knifes[currentKnife-1]
-	knifeNode.global_position = marker.global_position
+	
 	add_child(knifeNode)
+	knifeNode.global_position = marker.global_position
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -59,8 +60,14 @@ func _on_select_pressed() -> void:
 	$"ColorRect/popup".visible = true
 	$ColorRect/timer.wait_time = 1
 	$ColorRect/timer.start()
-	$"../../".knifeTexture = knifes[currentKnife - 1]
-	$"../../".currentKnife.get_node("Node2D").texture = knifes[currentKnife - 1]
+	if(get_node_or_null("/root/home") != null):
+		print('root/home')
+		$"/root/home".currentKnife.texture = knifes[currentKnife - 1]
+	if(get_node_or_null("/root/Node2D") != null):
+		print('dodo')
+		get_node_or_null("../../").knifeTexture = knifes[currentKnife - 1]
+		get_node_or_null("../../").currentKnife.get_node_or_null("Node2D").texture = knifes[currentKnife - 1]
+		
 
 
 func _on_back_pressed() -> void:

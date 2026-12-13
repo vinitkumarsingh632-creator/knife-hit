@@ -3,7 +3,7 @@ extends Node2D
 @onready var knife = preload("res://knife.tscn")
 @onready var avlKnife = preload("res://Assets/Play/play_knife_blue_01.png")
 @onready var emptyKnife = preload("res://Assets/Play/play_knife_white_01.png")
-@onready var knifeTexture = preload("res://Assets/Knives/item knife-1.png")
+var knifeTexture = preload("res://Assets/Knives/item knife-1.png")
 
 var successKnife = []
 var currentKnife = null
