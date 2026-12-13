@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://booohxw63pv44"]
+
+[ext_resource type="Script" uid="uid://oosh52n460wl" path="res://knife_setting.gd" id="1_o0rby"]
+[ext_resource type="Texture2D" uid="uid://bk6e852r7vmtr" path="res://Assets/Setting/setting_back.png" id="1_sw26k"]
+[ext_resource type="Texture2D" uid="uid://x0us4y1pqdd5" path="res://Assets/Select/select_button_video_001.png" id="3_i5nb7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a42w7"]
+bg_color = Color(0.7020417, 0.593944, 0.08838574, 1)
+
+[node name="Knife" type="Control" unique_id=682803899]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_o0rby")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=275265244]
+layout_mode = 0
+offset_right = 726.0
+offset_bottom = 1015.0
+color = Color(0.44365475, 0.5064967, 0.9586074, 1)
+
+[node name="knifeSelector" type="HBoxContainer" parent="ColorRect" unique_id=1625489655]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 434.0
+offset_right = 692.0
+offset_bottom = 562.0
+theme_override_constants/separation = 400
+alignment = 1
+
+[node name="left" type="TextureButton" parent="ColorRect/knifeSelector" unique_id=1085722805]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("1_sw26k")
+stretch_mode = 0
+
+[node name="right" type="TextureButton" parent="ColorRect/knifeSelector" unique_id=380550826]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("1_sw26k")
+stretch_mode = 0
+flip_h = true
+
+[node name="knifePosition" type="Marker2D" parent="ColorRect/knifeSelector" unique_id=1601787659]
+position = Vector2(325, -44)
+
+[node name="Label" type="Label" parent="ColorRect" unique_id=384546777]
+layout_mode = 0
+offset_right = 709.0
+offset_bottom = 104.0
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_a42w7")
+text = "Knife"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="select" type="TextureButton" parent="ColorRect" unique_id=608478494]
+layout_mode = 0
+offset_left = 223.0
+offset_top = 740.0
+offset_right = 453.0
+offset_bottom = 850.0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("3_i5nb7")
+stretch_mode = 0
+
+[connection signal="pressed" from="ColorRect/knifeSelector/left" to="." method="_on_left_pressed"]
+[connection signal="pressed" from="ColorRect/knifeSelector/right" to="." method="_on_right_pressed"]
+[connection signal="pressed" from="ColorRect/select" to="." method="_on_select_pressed"]

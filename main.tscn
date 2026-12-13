@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://wk3u4gi5rn3i" path="res://enemy.tscn" id="2_0xm2m"]
 [ext_resource type="Texture2D" uid="uid://cw7f3ta2yjuu5" path="res://Assets/Home/HomeIcon_Setting.png" id="5_7mycd"]
 [ext_resource type="AudioStream" uid="uid://b8ks1hgfs7d1w" path="res://Assets/Sounds/knife hit in wood.mp3" id="5_lquwl"]
+[ext_resource type="PackedScene" uid="uid://ckc1wimimr0fb" path="res://setting.tscn" id="6_7mycd"]
 
 [node name="Node2D" type="Node2D" unique_id=512611208]
 script = ExtResource("1_1bvp3")
@@ -39,5 +40,9 @@ offset_bottom = 105.0
 mouse_default_cursor_shape = 2
 texture_normal = ExtResource("5_7mycd")
 metadata/_edit_use_anchors_ = true
+
+[node name="Control" parent="." unique_id=441657236 instance=ExtResource("6_7mycd")]
+visible = false
+z_index = 100
 
 [connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]

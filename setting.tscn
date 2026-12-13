@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://ckc1wimimr0fb"]
 
+[ext_resource type="PackedScene" uid="uid://booohxw63pv44" path="res://knifeSetting.tscn" id="1_a42w7"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_04fkm"]
 bg_color = Color(0.7656781, 0.5604373, 0.10123695, 1)
 
@@ -15,7 +17,7 @@ grow_vertical = 2
 layout_mode = 0
 offset_right = 713.0
 offset_bottom = 1013.0
-color = Color(1, 0.19999999, 0.19999999, 0.47843137)
+color = Color(1.4369954, 0.30562446, 0.30562446, 1)
 
 [node name="Label" type="Label" parent="ColorRect" unique_id=1722279290]
 layout_mode = 0
@@ -68,3 +70,8 @@ theme_override_font_sizes/font_size = 25
 text = "Made by Abhay Singh for Phantom"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Knife" parent="." unique_id=682803899 instance=ExtResource("1_a42w7")]
+visible = false
+z_index = 200
+layout_mode = 1

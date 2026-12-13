@@ -3,13 +3,16 @@ extends Node2D
 @onready var knife = preload("res://knife.tscn")
 @onready var avlKnife = preload("res://Assets/Play/play_knife_blue_01.png")
 @onready var emptyKnife = preload("res://Assets/Play/play_knife_white_01.png")
-@onready var knifeTexture = preload("res://Assets/Knives/item knife-01.png")
+@onready var knifeTexture = preload("res://Assets/Knives/item knife-1.png")
+
 var successKnife = []
 var currentKnife = null
+var settingStatus = false
 var knifeAvailable = []
 var falling = false
 var fallingSpeed = 600
 var velocity = 10
+var settingFlag = true
 var gravity = 2
 var state = false
 # Called when the node enters the scene tree for the first time.
@@ -88,10 +91,13 @@ func _process(delta: float) -> void:
 		_off_screen()
 	if(Input.is_action_just_pressed("ui_accept") and knifeAvailable.size() > 0):
 		knifeAvailable[0].texture = emptyKnife
+		
 		knifeAvailable.pop_front()
 		state = true
+		
+		
 		
 
 
 func _on_texture_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://setting.tscn")
+	get_tree().change_scene_to_file("res://knifeSetting.tscn")
