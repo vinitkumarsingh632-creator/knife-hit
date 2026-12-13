@@ -90,7 +90,7 @@ text = "Back"
 [node name="timer" type="Timer" parent="ColorRect" unique_id=1280774156]
 one_shot = true
 
-[node name="Label2" type="Label" parent="ColorRect" unique_id=1388351523]
+[node name="popup" type="Label" parent="ColorRect" unique_id=1388351523]
 visible = false
 layout_mode = 0
 offset_left = 199.0

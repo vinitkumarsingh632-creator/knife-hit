@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="knife hit"
-run/main_scene="uid://bbfcu83o5ddee"
+run/main_scene="uid://hr6m3h83mvq3"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
