@@ -1,23 +1,22 @@
 [gd_scene format=3 uid="uid://cjwwbnh1ny00k"]
 
-[ext_resource type="Texture2D" uid="uid://b4bdcgaweonuw" path="res://Assets/Play/play_knife_blue_01.png" id="1_mawn3"]
+[ext_resource type="Texture2D" uid="uid://dqijagrya1imx" path="res://Assets/Knives/item knife-01.png" id="1_mawn3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2uk1f"]
-size = Vector2(62.550472, 15.837726)
+size = Vector2(186.41612, 49.569054)
 
 [node name="knife" type="Node2D" unique_id=1334737586]
 
 [node name="Node2D" type="Sprite2D" parent="." unique_id=867435623]
-position = Vector2(-1.0361476, 56.43388)
-rotation = 0.7652181
-scale = Vector2(2.7626574, 2.7690146)
+position = Vector2(-1, 36.499996)
+scale = Vector2(0.725533, 0.5473251)
 texture = ExtResource("1_mawn3")
 
 [node name="Area2D" type="Area2D" parent="Node2D" unique_id=1180796634]
 scale = Vector2(1, 0.99999994)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Area2D" unique_id=1539395079]
-position = Vector2(1.3864001, 1.0394621)
-rotation = 0.78256947
-scale = Vector2(1, 0.9999998)
+position = Vector2(-3.1636078, 28.31437)
+rotation = 1.5835595
+scale = Vector2(0.99999994, 0.9999999)
 shape = SubResource("RectangleShape2D_2uk1f")
