@@ -7,6 +7,7 @@
 [ext_resource type="AudioStream" uid="uid://c7pi673pwpu7p" path="res://Assets/Sounds/button.mp3" id="4_twti6"]
 [ext_resource type="Script" uid="uid://ksoedn0smext" path="res://h_box_container.gd" id="5_8cg5j"]
 [ext_resource type="Texture2D" uid="uid://vyk3s6vjtxku" path="res://Assets/Setting/setting_button_on.png" id="6_4ynqn"]
+[ext_resource type="PackedScene" uid="uid://c8uss2erijh4p" path="res://Difficulty.tscn" id="8_sj44r"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_04fkm"]
 bg_color = Color(0.7656781, 0.5604373, 0.10123695, 1)
@@ -61,6 +62,13 @@ theme_override_fonts/font = ExtResource("2_lv82f")
 theme_override_font_sizes/font_size = 30
 text = "Knife"
 
+[node name="difficulty" type="Button" parent="ColorRect/menu" unique_id=1194370188]
+custom_minimum_size = Vector2(300, 100)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 30
+text = "Difficulty"
+
 [node name="Label2" type="Label" parent="ColorRect" unique_id=108810870]
 layout_mode = 0
 offset_left = 6.0
@@ -113,6 +121,10 @@ self_modulate = Color(0.78812563, 0.57470757, 0.7878533, 1)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 texture_normal = ExtResource("6_4ynqn")
+
+[node name="Difficulty" parent="." unique_id=1955163910 instance=ExtResource("8_sj44r")]
+visible = false
+layout_mode = 1
 
 [connection signal="pressed" from="ColorRect/menu/knife" to="." method="_on_knife_pressed"]
 [connection signal="pressed" from="ColorRect/back" to="." method="_on_back_pressed"]

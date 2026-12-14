@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://c8uss2erijh4p"]
+
+[ext_resource type="Texture2D" uid="uid://cq0wu8r2upsac" path="res://Assets/Setting/BG1.png" id="1_sweb4"]
+[ext_resource type="FontFile" uid="uid://cqwguk37exg82" path="res://Assets/Font/UTM Swiss 721 Black Condensed.ttf" id="2_356hk"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_04fkm"]
+bg_color = Color(0.60103667, 0.38837326, 0.22363397, 1)
+
+[node name="Difficulty" type="Control" unique_id=1955163910]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1986984137]
+layout_mode = 0
+offset_right = 720.0
+offset_bottom = 1016.0
+texture = ExtResource("1_sweb4")
+
+[node name="Difficulty" type="Label" parent="." unique_id=857286826]
+layout_mode = 0
+offset_right = 724.0
+offset_bottom = 152.0
+theme_override_fonts/font = ExtResource("2_356hk")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_04fkm")
+text = "Difficulty"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="rotation_speed" type="HBoxContainer" parent="." unique_id=1508628140]
+layout_mode = 0
+offset_left = 97.0
+offset_top = 308.0
+offset_right = 609.0
+offset_bottom = 401.0
+theme_override_constants/separation = 60
+
+[node name="Label" type="Label" parent="rotation_speed" unique_id=786585892]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Rotation Speed"
+
+[node name="OptionButton" type="OptionButton" parent="rotation_speed" unique_id=188432769]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+selected = 0
+item_count = 4
+popup/item_0/text = "5"
+popup/item_0/id = 0
+popup/item_1/text = "8"
+popup/item_1/id = 1
+popup/item_2/text = "12"
+popup/item_2/id = 2
+popup/item_3/text = "999"
+popup/item_3/id = 3
+
+[node name="Knifes" type="HBoxContainer" parent="." unique_id=1933353713]
+layout_mode = 0
+offset_left = 111.0
+offset_top = 461.0
+offset_right = 585.0
+offset_bottom = 587.0
+theme_override_constants/separation = 60
+
+[node name="Label" type="Label" parent="Knifes" unique_id=19928423]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Knifes"
+
+[node name="OptionButton" type="OptionButton" parent="Knifes" unique_id=1711717819]
+layout_mode = 2
+selected = 0
+item_count = 4
+popup/item_0/text = "5"
+popup/item_0/id = 0
+popup/item_1/text = "8"
+popup/item_1/id = 1
+popup/item_2/text = "12"
+popup/item_2/id = 2
+popup/item_3/text = "999"
+popup/item_3/id = 3
