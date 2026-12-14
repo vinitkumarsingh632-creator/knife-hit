@@ -8,6 +8,14 @@
 [ext_resource type="PackedScene" uid="uid://ckc1wimimr0fb" path="res://setting.tscn" id="6_7mycd"]
 [ext_resource type="Texture2D" uid="uid://be8a2xgim7frh" path="res://Assets/GamePlay Screen/restartBtn.png" id="7_272bh"]
 [ext_resource type="AudioStream" uid="uid://c7pi673pwpu7p" path="res://Assets/Sounds/button.mp3" id="8_5vw27"]
+[ext_resource type="FontFile" uid="uid://cqwguk37exg82" path="res://Assets/Font/UTM Swiss 721 Black Condensed.ttf" id="9_kek77"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_04fkm"]
+bg_color = Color(0.40784314, 0.39607844, 1, 0.78431374)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
 
 [node name="Node2D" type="Node2D" unique_id=512611208]
 script = ExtResource("1_1bvp3")
@@ -59,6 +67,20 @@ stretch_mode = 0
 
 [node name="buttonpressed" type="AudioStreamPlayer" parent="." unique_id=696161995]
 stream = ExtResource("8_5vw27")
+
+[node name="levelInfo" type="Label" parent="." unique_id=916886111]
+visible = false
+z_index = 100
+offset_left = 130.0
+offset_top = 397.0
+offset_right = 536.0
+offset_bottom = 512.0
+theme_override_fonts/font = ExtResource("9_kek77")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_04fkm")
+text = "Level"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]
 [connection signal="pressed" from="restart" to="." method="_on_restart_pressed"]
