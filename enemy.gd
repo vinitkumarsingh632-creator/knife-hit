@@ -1,5 +1,5 @@
 extends Node2D
-@export var rotation_speed = 1
+var rotating_body = 5
 var rotating = true
 
 # Called when the node enters the scene tree for the first time.
@@ -12,5 +12,6 @@ func _process(delta: float) -> void:
 	pass
 
 func _physics_process(delta: float) -> void:
+	
 	if(rotating):
-		rotation_degrees += 5
+		rotation_degrees += int(rotating_body)

@@ -100,6 +100,7 @@ layout_mode = 1
 stream = ExtResource("4_twti6")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1809138156]
+visible = false
 layout_mode = 0
 offset_left = 454.0
 offset_top = 14.0
@@ -127,6 +128,7 @@ visible = false
 layout_mode = 1
 
 [connection signal="pressed" from="ColorRect/menu/knife" to="." method="_on_knife_pressed"]
+[connection signal="pressed" from="ColorRect/menu/difficulty" to="." method="_on_difficulty_pressed"]
 [connection signal="pressed" from="ColorRect/back" to="." method="_on_back_pressed"]
 [connection signal="pressed" from="HBoxContainer/speaker" to="." method="_on_speaker_pressed"]
 [connection signal="pressed" from="HBoxContainer/speaker" to="HBoxContainer" method="_on_speaker_pressed"]

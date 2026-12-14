@@ -15,12 +15,13 @@ var velocity = 5
 var settingFlag = true
 var gravity = 2
 var state = false
-var fill = 5
+var fill = Helper.fill
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	_fill_knife(fill)
 	_create_knife()
+	print(Helper.fill)
 	
 func knife_fall():
 	falling = true
@@ -31,9 +32,9 @@ func _fill_knife(num):
 		textureRect.texture = avlKnife
 		$knifeSlot.add_child(textureRect)
 		knifeAvailable.append(textureRect)
-		print('fill knife')
+	
 func collide(area: Area2D):
-	print(state)
+	
 	
 
 	if not state:
@@ -42,7 +43,7 @@ func collide(area: Area2D):
 	state = false
 	if(successKnife.size() == 0):
 		successKnife.append(currentKnife) 
-		print('first knife hit')
+		
 	elif(successKnife.size() != 0):
 		for i in successKnife:
 			if(i.get_node("Node2D/Area2D") == area):
@@ -78,10 +79,11 @@ func _create_knife():
 	add_child(currentKnife)
 	currentKnife.global_position = marker.global_position
 	currentKnife.get_node("Node2D/Area2D").area_entered.connect(collide)
-	print("create knife runn")
+	
 
 func _off_screen ():
-	print('falling')
+	
+	
 	if(currentKnife.position.y > 1030):
 		falling = false
 		currentKnife.queue_free()
@@ -97,7 +99,7 @@ func _process(delta: float) -> void:
 	elif(!state and falling):
 		currentKnife.position.y += fallingSpeed * delta
 		_off_screen()
-	if(Input.is_action_just_pressed("ui_accept") and knifeAvailable.size() > 0):
+	if(Input.is_action_just_pressed("ui_accept") and knifeAvailable.size() > 0 and !falling):
 		knifeAvailable[0].texture = emptyKnife
 		
 		knifeAvailable.pop_front()

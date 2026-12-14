@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 BgSound="*uid://b1ibxl7eqpdmb"
 AudioStreamPlayerGlobal="*uid://blhama6rvcoxo"
+Helper="*uid://ccomcmpvosdv2"
 
 [display]
 
