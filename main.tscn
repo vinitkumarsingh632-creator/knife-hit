@@ -11,6 +11,9 @@
 [ext_resource type="FontFile" uid="uid://cqwguk37exg82" path="res://Assets/Font/UTM Swiss 721 Black Condensed.ttf" id="9_kek77"]
 [ext_resource type="AudioStream" uid="uid://coha0tvuoo5p" path="res://Assets/Sounds/faaah.mp3" id="10_4c57u"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2uk1f"]
+bg_color = Color(0.72156864, 0.5882353, 0, 0.60784316)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_04fkm"]
 bg_color = Color(0.40784314, 0.39607844, 1, 0.78431374)
 corner_radius_top_left = 100
@@ -20,6 +23,24 @@ corner_radius_bottom_left = 100
 
 [node name="Node2D" type="Node2D" unique_id=512611208]
 script = ExtResource("1_1bvp3")
+
+[node name="greet" type="Label" parent="." unique_id=1075841872]
+visible = false
+z_index = 100
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 69.0
+offset_top = 294.0
+offset_right = 629.0
+offset_bottom = 401.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("9_kek77")
+theme_override_font_sizes/font_size = 60
+theme_override_styles/normal = SubResource("StyleBoxFlat_2uk1f")
+text = "!! Congratulations !!"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1686404399]
 offset_right = 738.0
@@ -54,7 +75,7 @@ metadata/_edit_use_anchors_ = true
 
 [node name="Control" parent="." unique_id=441657236 instance=ExtResource("6_7mycd")]
 visible = false
-z_index = 100
+z_index = 200
 
 [node name="restart" type="TextureButton" parent="." unique_id=2080536126]
 offset_left = 540.0

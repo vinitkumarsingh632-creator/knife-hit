@@ -11,6 +11,7 @@ var settingStatus = false
 var knifeAvailable = []
 var falling = false
 var fallingSpeed = 600
+var labelOn = false
 var velocity = 5
 var settingFlag = true
 var gravity = 2
@@ -105,7 +106,13 @@ func _process(delta: float) -> void:
 		
 		knifeAvailable.pop_front()
 		state = true
-		
+	if(knifeAvailable.size() == 0 and labelOn == false):
+		labelOn = true
+		$greet.visible = true
+		$greet.modulate.a = 1
+		$greet.z_index = 100
+		AudioStreamPlayerGlobal.status = false
+		Victory.status = true
 		
 		
 
@@ -113,6 +120,11 @@ func _process(delta: float) -> void:
 func _on_texture_button_pressed() -> void:
 	$Control.visible = true
 	$buttonpressed.play()
+	if(labelOn):
+		$greet.visible = false
+		Victory.status = false
+		AudioStreamPlayerGlobal.status = true
+		
 
 
 func _on_restart_pressed() -> void:
@@ -128,6 +140,12 @@ func _on_restart_pressed() -> void:
 	velocity = 5
 	falling = false
 	get_tree().reload_current_scene()
+	if(labelOn):
+		$greet.visible = false
+		$greet.z_index = -1
+		Victory.status = false
+		AudioStreamPlayerGlobal.status = true
+		labelOn  = false
 	
 	
 	

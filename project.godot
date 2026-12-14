@@ -21,9 +21,9 @@ buses/default_bus_layout=""
 
 [autoload]
 
-BgSound="*uid://b1ibxl7eqpdmb"
 AudioStreamPlayerGlobal="*uid://blhama6rvcoxo"
 Helper="*uid://ccomcmpvosdv2"
+Victory="*uid://cutfr5r1erjfm"
 
 [display]
 

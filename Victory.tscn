@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cutfr5r1erjfm"]
+
+[ext_resource type="AudioStream" uid="uid://2fbtn3djnkw1" path="res://Assets/Sounds/emand_edroff-victory-bell-success-fanfare-576275.mp3" id="1_dpnpy"]
+[ext_resource type="Script" uid="uid://bo6rn8bgisv3f" path="res://victory.gd" id="2_durdf"]
+
+[node name="victory" type="AudioStreamPlayer" unique_id=1980506464]
+stream = ExtResource("1_dpnpy")
+parameters/looping = true
+script = ExtResource("2_durdf")
