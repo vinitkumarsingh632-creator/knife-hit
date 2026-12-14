@@ -13,15 +13,16 @@ var levels = {
 }
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	$"TextureRect/HBoxContainer/level1".gui_input.connect(_on_level_1_gui_input.bind($"TextureRect/HBoxContainer/level1"))
+	$"TextureRect/HBoxContainer/level1".gui_input.connect(level1_event.bind($"TextureRect/HBoxContainer/level1"))
+	$"TextureRect/HBoxContainer/level2".gui_input.connect(level1_event.bind($"TextureRect/HBoxContainer/level2"))
+	$"TextureRect/HBoxContainer/level3".gui_input.connect(level1_event.bind($"TextureRect/HBoxContainer/level3"))
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
 
-
-func _on_level_1_gui_input(event,body):
+func level1_event(event,body):
 	
 	if(event is InputEventMouseButton and event.pressed):
 		print('runned')
@@ -30,7 +31,10 @@ func _on_level_1_gui_input(event,body):
 		if(node == "Locked"):
 			$Label.visible = true
 			$Timer.start()
-			
+		elif(node == "Incomplete"):
+			pass
+		elif(node == "Completed"):
+			pass
 
 
 func _on_timer_timeout() -> void:

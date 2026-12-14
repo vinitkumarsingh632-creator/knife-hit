@@ -1,5 +1,5 @@
 extends Node2D
-@export var rotation_speed = 5
+@export var rotation_speed = 1
 var rotating = true
 
 # Called when the node enters the scene tree for the first time.

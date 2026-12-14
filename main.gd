@@ -15,9 +15,11 @@ var velocity = 5
 var settingFlag = true
 var gravity = 2
 var state = false
+var fill = 5
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	_fill_knife(5)
+	_fill_knife(fill)
 	_create_knife()
 	
 func knife_fall():
