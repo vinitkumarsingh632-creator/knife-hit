@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://oosh52n460wl" path="res://knife_setting.gd" id="1_o0rby"]
 [ext_resource type="Texture2D" uid="uid://bk6e852r7vmtr" path="res://Assets/Setting/setting_back.png" id="1_sw26k"]
+[ext_resource type="Texture2D" uid="uid://cq0wu8r2upsac" path="res://Assets/Setting/BG1.png" id="2_0y7mt"]
+[ext_resource type="FontFile" uid="uid://cqwguk37exg82" path="res://Assets/Font/UTM Swiss 721 Black Condensed.ttf" id="4_6amq8"]
+[ext_resource type="AudioStream" uid="uid://c7pi673pwpu7p" path="res://Assets/Sounds/button.mp3" id="5_6amq8"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a42w7"]
 bg_color = Color(0.7020417, 0.593944, 0.08838574, 1)
@@ -23,11 +26,11 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_o0rby")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=275265244]
+[node name="ColorRect" type="TextureRect" parent="." unique_id=644558726]
 layout_mode = 0
 offset_right = 726.0
 offset_bottom = 1015.0
-color = Color(0.44365475, 0.5064967, 0.9586074, 1)
+texture = ExtResource("2_0y7mt")
 
 [node name="knifeSelector" type="HBoxContainer" parent="ColorRect" unique_id=1625489655]
 layout_mode = 0
@@ -60,6 +63,7 @@ position = Vector2(325, -44)
 layout_mode = 0
 offset_right = 709.0
 offset_bottom = 104.0
+theme_override_fonts/font = ExtResource("4_6amq8")
 theme_override_font_sizes/font_size = 40
 theme_override_styles/normal = SubResource("StyleBoxFlat_a42w7")
 text = "Knife"
@@ -79,10 +83,10 @@ text = "Select"
 
 [node name="back" type="Button" parent="ColorRect" unique_id=1619815903]
 layout_mode = 0
-offset_left = 6.0
-offset_top = 22.0
-offset_right = 102.0
-offset_bottom = 73.0
+offset_left = 14.0
+offset_top = 29.0
+offset_right = 110.0
+offset_bottom = 80.0
 mouse_default_cursor_shape = 2
 theme_override_font_sizes/font_size = 25
 text = "Back"
@@ -102,6 +106,9 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_2uk1f")
 text = "Knife Selected"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="buttonpressed" type="AudioStreamPlayer" parent="." unique_id=548873509]
+stream = ExtResource("5_6amq8")
 
 [connection signal="pressed" from="ColorRect/knifeSelector/left" to="." method="_on_left_pressed"]
 [connection signal="pressed" from="ColorRect/knifeSelector/right" to="." method="_on_right_pressed"]

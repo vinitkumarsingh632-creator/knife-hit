@@ -7,6 +7,7 @@
 [ext_resource type="AudioStream" uid="uid://b8ks1hgfs7d1w" path="res://Assets/Sounds/knife hit in wood.mp3" id="5_lquwl"]
 [ext_resource type="PackedScene" uid="uid://ckc1wimimr0fb" path="res://setting.tscn" id="6_7mycd"]
 [ext_resource type="Texture2D" uid="uid://be8a2xgim7frh" path="res://Assets/GamePlay Screen/restartBtn.png" id="7_272bh"]
+[ext_resource type="AudioStream" uid="uid://c7pi673pwpu7p" path="res://Assets/Sounds/button.mp3" id="8_5vw27"]
 
 [node name="Node2D" type="Node2D" unique_id=512611208]
 script = ExtResource("1_1bvp3")
@@ -55,6 +56,9 @@ mouse_default_cursor_shape = 2
 texture_normal = ExtResource("7_272bh")
 ignore_texture_size = true
 stretch_mode = 0
+
+[node name="buttonpressed" type="AudioStreamPlayer" parent="." unique_id=696161995]
+stream = ExtResource("8_5vw27")
 
 [connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]
 [connection signal="pressed" from="restart" to="." method="_on_restart_pressed"]

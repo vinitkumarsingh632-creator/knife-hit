@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://c7dpsdvnkoxol"]
+
+[ext_resource type="Texture2D" uid="uid://cq0wu8r2upsac" path="res://Assets/Setting/BG1.png" id="1_u52ul"]
+[ext_resource type="FontFile" uid="uid://cqwguk37exg82" path="res://Assets/Font/UTM Swiss 721 Black Condensed.ttf" id="2_vonw3"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_04fkm"]
+bg_color = Color(0.78294814, 0.5385632, 0.34111944, 1)
+
+[node name="level" type="Control" unique_id=1317174650]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=437456766]
+layout_mode = 0
+offset_right = 707.0
+offset_bottom = 1001.0
+texture = ExtResource("1_u52ul")
+
+[node name="Label" type="Label" parent="TextureRect" unique_id=1289047440]
+layout_mode = 0
+offset_right = 721.0
+offset_bottom = 113.0
+theme_override_fonts/font = ExtResource("2_vonw3")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_04fkm")
+text = "Levels"
+horizontal_alignment = 1
+vertical_alignment = 1

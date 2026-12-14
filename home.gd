@@ -23,6 +23,7 @@ func _on_setting_pressed() -> void:
 
 
 func _on_play_pressed() -> void:
+	$buttonpressed.play()
 	var scene = mainScene.instantiate()
 	scene.knifeTexture = currentKnife.texture
 	print(currentKnife.texture)

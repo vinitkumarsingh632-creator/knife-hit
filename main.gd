@@ -107,10 +107,11 @@ func _process(delta: float) -> void:
 
 func _on_texture_button_pressed() -> void:
 	$Control.visible = true
+	$buttonpressed.play()
 
 
 func _on_restart_pressed() -> void:
-	
+	$buttonpressed.play()
 	for i in successKnife:
 		i.queue_free()
 	successKnife.clear()
@@ -121,8 +122,6 @@ func _on_restart_pressed() -> void:
 	knifeAvailable.clear()
 	velocity = 5
 	falling = false
-	currentKnife.queue_free()
-	currentKnife = null
 	get_tree().reload_current_scene()
 	
 	

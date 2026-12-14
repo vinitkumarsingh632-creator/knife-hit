@@ -21,6 +21,7 @@ func _process(delta: float) -> void:
 
 
 func _on_left_pressed() -> void:
+	$buttonpressed.play()
 	if currentKnife == 1:
 		return
 	currentKnife-=1
@@ -37,6 +38,7 @@ func _on_left_pressed() -> void:
 
 
 func _on_right_pressed() -> void:
+	$buttonpressed.play()
 	currentKnife += 1
 	if(currentKnife > 19):
 		right.modulate.a = 0
@@ -57,6 +59,7 @@ func _on_right_pressed() -> void:
 	
 
 func _on_select_pressed() -> void:
+	$buttonpressed.play()
 	$"ColorRect/popup".visible = true
 	$ColorRect/timer.wait_time = 1
 	$ColorRect/timer.start()
@@ -71,6 +74,7 @@ func _on_select_pressed() -> void:
 
 
 func _on_back_pressed() -> void:
+	$buttonpressed.play()
 	visible = false
 
 

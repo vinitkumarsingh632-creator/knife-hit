@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://blhama6rvcoxo"]
+
+[ext_resource type="AudioStream" uid="uid://c6lcubirfmvri" path="res://Assets/Sounds/bgSound (2).mp3" id="1_g84o6"]
+[ext_resource type="Script" uid="uid://b1ibxl7eqpdmb" path="res://bgSound.gd" id="2_td4n3"]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" unique_id=1042798788]
+stream = ExtResource("1_g84o6")
+parameters/looping = true
+script = ExtResource("2_td4n3")

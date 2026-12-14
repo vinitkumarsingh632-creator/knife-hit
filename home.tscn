@@ -3,8 +3,12 @@
 [ext_resource type="Script" uid="uid://dgxgp84j8rset" path="res://home.gd" id="1_2ayvv"]
 [ext_resource type="Texture2D" uid="uid://cq0wu8r2upsac" path="res://Assets/Setting/BG1.png" id="1_tt30a"]
 [ext_resource type="Texture2D" uid="uid://b5podbqemwv6x" path="res://Assets/Home/home_playIcon.png" id="2_o1ld7"]
+[ext_resource type="FontFile" uid="uid://cqwguk37exg82" path="res://Assets/Font/UTM Swiss 721 Black Condensed.ttf" id="3_lxycn"]
 [ext_resource type="Texture2D" uid="uid://cw7f3ta2yjuu5" path="res://Assets/Home/HomeIcon_Setting.png" id="4_2ayvv"]
 [ext_resource type="PackedScene" uid="uid://ckc1wimimr0fb" path="res://setting.tscn" id="5_w1mvj"]
+[ext_resource type="AudioStream" uid="uid://c7pi673pwpu7p" path="res://Assets/Sounds/button.mp3" id="7_vqw7c"]
+[ext_resource type="Script" uid="uid://ksoedn0smext" path="res://h_box_container.gd" id="8_qq0qw"]
+[ext_resource type="Texture2D" uid="uid://vyk3s6vjtxku" path="res://Assets/Setting/setting_button_on.png" id="9_q6q8i"]
 
 [node name="home" type="Control" unique_id=1903135566]
 layout_mode = 3
@@ -32,6 +36,7 @@ offset_right = 173.5
 offset_bottom = 181.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(1, 0.43529412, 0.23921569, 1)
+theme_override_fonts/font = ExtResource("3_lxycn")
 theme_override_font_sizes/font_size = 70
 text = "KNIFE"
 horizontal_alignment = 1
@@ -47,6 +52,7 @@ offset_top = 159.0
 offset_right = 173.5
 offset_bottom = 272.0
 grow_horizontal = 2
+theme_override_fonts/font = ExtResource("3_lxycn")
 theme_override_font_sizes/font_size = 40
 text = "hit
 "
@@ -88,5 +94,32 @@ visible = false
 z_index = 100
 layout_mode = 1
 
+[node name="buttonpressed" type="AudioStreamPlayer" parent="." unique_id=1660299503]
+stream = ExtResource("7_vqw7c")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=2067018119]
+layout_mode = 0
+offset_left = 454.0
+offset_top = 14.0
+offset_right = 678.0
+offset_bottom = 78.0
+theme_override_constants/separation = 20
+script = ExtResource("8_qq0qw")
+
+[node name="Label" type="Label" parent="HBoxContainer" unique_id=404767840]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Sound"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="speaker" type="TextureButton" parent="HBoxContainer" unique_id=1810130967]
+modulate = Color(0.30042037, 0.71909475, 0.93068093, 1)
+self_modulate = Color(0.78812563, 0.57470757, 0.7878533, 1)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("9_q6q8i")
+
 [connection signal="pressed" from="play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="setting" to="." method="_on_setting_pressed"]
+[connection signal="pressed" from="HBoxContainer/speaker" to="HBoxContainer" method="_on_speaker_pressed"]
