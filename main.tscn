@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://be8a2xgim7frh" path="res://Assets/GamePlay Screen/restartBtn.png" id="7_272bh"]
 [ext_resource type="AudioStream" uid="uid://c7pi673pwpu7p" path="res://Assets/Sounds/button.mp3" id="8_5vw27"]
 [ext_resource type="FontFile" uid="uid://cqwguk37exg82" path="res://Assets/Font/UTM Swiss 721 Black Condensed.ttf" id="9_kek77"]
+[ext_resource type="AudioStream" uid="uid://coha0tvuoo5p" path="res://Assets/Sounds/faaah.mp3" id="10_4c57u"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_04fkm"]
 bg_color = Color(0.40784314, 0.39607844, 1, 0.78431374)
@@ -81,6 +82,9 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_04fkm")
 text = "Level"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="faah" type="AudioStreamPlayer" parent="." unique_id=295219156]
+stream = ExtResource("10_4c57u")
 
 [connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]
 [connection signal="pressed" from="restart" to="." method="_on_restart_pressed"]

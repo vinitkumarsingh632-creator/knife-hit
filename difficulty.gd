@@ -18,7 +18,7 @@ func _on_button_pressed() -> void:
 
 
 func _on_option_button_item_selected(index: int) -> void:
-	$"/root/Node2D/enemy".rotating_body = $"rotation_speed/OptionButton".get_item_text(index)
+	Helper.rotating_body = int( $"rotation_speed/OptionButton".get_item_text(index))
 	
 	
 	
@@ -27,5 +27,6 @@ func _on_option_button_item_selected(index: int) -> void:
 func knife_count(index: int) -> void:
 	
 	Helper.fill = int($"Knifes/OptionButton".get_item_text(index))
-	$/root/Node2D/restart.pressed.emit()
+	if(get_node_or_null("/root/Node2D") != null):
+		$/root/Node2D/restart.pressed.emit()
 	

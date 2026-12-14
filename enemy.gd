@@ -1,5 +1,5 @@
 extends Node2D
-var rotating_body = 5
+var rotating_body = Helper.rotating_body
 var rotating = true
 
 # Called when the node enters the scene tree for the first time.

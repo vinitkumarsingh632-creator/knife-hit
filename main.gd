@@ -47,6 +47,7 @@ func collide(area: Area2D):
 	elif(successKnife.size() != 0):
 		for i in successKnife:
 			if(i.get_node("Node2D/Area2D") == area):
+				$faah.play()
 				knife_fall.call_deferred()
 				
 				return
