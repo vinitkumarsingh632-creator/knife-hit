@@ -37,8 +37,6 @@ I have used AI for learning new features, nodes in godot. I have taken very smal
 
 - Once you have thrown all your knifes, there will be a congratulation banner and a bg sound.
 - When your throwned knife collides with the knife stuck in that rotating log, a funny sound will be played.
-- You can restart the game by clicking on restart buton.
+- You can restart the game by clicking on restart buton.'
 - You can change the knife texture, by going to setting then knife.
 - You can decide the number of knife you want to throw and the speed of the rotating log by going into setting then Difficulty.
-=======
->>>>>>> eb1d17eab9ea8638ae874862cb81696f4aa0288e
