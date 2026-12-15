@@ -28,11 +28,11 @@ func _on_back_pressed() -> void:
 
 func _on_speaker_pressed() -> void:
 	if(AudioStreamPlayerGlobal.status):
-		print("on")
+		
 		AudioStreamPlayerGlobal.status = false
 		$HBoxContainer/speaker.texture_normal = load("res://Assets/Setting/setting_button_off.png")
 	elif(!AudioStreamPlayerGlobal.status):
-		print("off")
+		
 		AudioStreamPlayerGlobal.status = true
 		$HBoxContainer/speaker.texture_normal = load("res://Assets/Setting/setting_button_on.png")
 

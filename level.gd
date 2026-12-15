@@ -25,9 +25,8 @@ func _process(delta: float) -> void:
 func level1_event(event,body):
 	
 	if(event is InputEventMouseButton and event.pressed):
-		print('runned')
+		
 		var node = body.get_node("VBoxContainer/status").text
-		print(node)
 		if(node == "Locked"):
 			$Label.visible = true
 			$Timer.start()

@@ -26,5 +26,5 @@ func _on_play_pressed() -> void:
 	$buttonpressed.play()
 	var scene = mainScene.instantiate()
 	scene.knifeTexture = currentKnife.texture
-	print(currentKnife.texture)
+	
 	get_tree().change_scene_to_node(scene)

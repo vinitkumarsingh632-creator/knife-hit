@@ -64,12 +64,13 @@ func _on_select_pressed() -> void:
 	$ColorRect/timer.wait_time = 1
 	$ColorRect/timer.start()
 	if(get_node_or_null("/root/home") != null):
-		print('root/home')
+
 		$"/root/home".currentKnife.texture = knifes[currentKnife - 1]
 	if(get_node_or_null("/root/Node2D") != null):
-		print('dodo')
+		
 		get_node_or_null("/root/Node2D").knifeTexture = knifes[currentKnife - 1]
-		get_node_or_null("/root/Node2D").currentKnife.get_node_or_null("Node2D").texture = knifes[currentKnife - 1]
+		if(get_node_or_null("/root/Node2D").currentKnife.get_node_or_null("Node2D") != null):
+			get_node_or_null("/root/Node2D").currentKnife.get_node_or_null("Node2D").texture = knifes[currentKnife - 1]
 		
 
 
