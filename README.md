@@ -31,7 +31,6 @@ It have lots of features like, you can change knife and choose number of knifes 
 ## AI use
 
 I have used AI for learning new features, nodes in godot. I have taken very small amount of help from AI while debugging, as I already have a descent amount of knowledge in coding so that knowledge helped me a lot in debugging but sometimes, I was not able to solve that error even after trying multiple times then I used to use AI.
-<<<<<<< HEAD
 
 ## Things to Try on my Game
 
