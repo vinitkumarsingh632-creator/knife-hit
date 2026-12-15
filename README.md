@@ -22,7 +22,7 @@ This is the best game till now that I have ever made but it was not easy well. I
 
 Use the space bar to throw knife. You can even choose knife and number of knifes as well as the rotation speed of log by your own through settings.
 
-[knife hit]()
+[knife hit](https://knife-hit-rosy.vercel.app/)
 
 ## Features
 
